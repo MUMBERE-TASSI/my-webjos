@@ -10,7 +10,19 @@
     
     <style>
         body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; scroll-behavior: smooth; }
-        .navbar-brand { font-size: 1.5rem; color: #d81b60 !important; } /* A stylish pink-red for Shaline */
+        
+        /* Language Selector Styling */
+        #google_translate_element {
+            font-size: 12px;
+            background: #f1f1f1;
+        }
+        .goog-te-gadget-simple {
+            border: none !important;
+            background-color: transparent !important;
+            font-weight: 600;
+        }
+
+        .navbar-brand { font-size: 1.5rem; color: #d81b60 !important; } 
         .hero-section { 
             background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('Pasted image.png'); 
             background-size: cover; background-position: center; color: white; padding: 100px 0; text-align: center; 
@@ -31,21 +43,21 @@
             color: #ffffff;
             padding: 15px 40px;
             border-radius: 50px;
-            border: 2px solid transparent;
-            transition: all 0.3s ease-in-out;
             text-decoration: none;
             display: inline-block;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
         }
-        .btn-faq-custom:hover {
-            background-color: #ffffff;
-            color: #d81b60;
-            border-color: #d81b60;
-            transform: translateY(-3px);
-        }
+        .btn-faq-custom:hover { background-color: #d81b60; color: white; transform: translateY(-3px); }
     </style>
 </head>
 <body>
+
+    <div class="container-fluid bg-light border-bottom py-1">
+        <div class="container d-flex justify-content-end align-items-center">
+            <small class="text-muted me-2">Select Language:</small>
+            <div id="google_translate_element"></div>
+        </div>
+    </div>
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
         <div class="container">
@@ -66,7 +78,7 @@
     <header class="hero-section">
         <div class="container">
             <h1 class="display-4 fw-bold text-uppercase">Exclusive Catalog</h1>
-            <p class="lead">Welcome to Shaline Shop - Your home for premium fashion</p>
+            <p class="lead">Welcome to Shaline Shop - Premium fashion for everyone</p>
             <a href="#productCarousel" class="btn btn-outline-light btn-lg mt-3">Browse Collection</a>
         </div>
     </header>
@@ -167,36 +179,33 @@
             </div>
 
             <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="carousel-control-prev-icon"></span>
             </button>
             <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="carousel-control-next-icon"></span>
             </button>
-        </div>
-    </section>
-
-    <section id="faq" class="bg-light py-5">
-        <div class="container text-center">
-            <h2 class="mb-4 fw-bold">Questions?</h2>
-            <div class="accordion mx-auto mb-5" style="max-width: 700px;" id="faqAccordion">
-                <div class="accordion-item shadow-sm">
-                    <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">How do I shop at Shaline Shop?</button></h2>
-                    <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                        <div class="accordion-body">Simply browse our catalog and click <strong>"See More"</strong> to get the order details. Contact the owner via the revealed number to complete your purchase!</div>
-                    </div>
-                </div>
-            </div>
-            <a href="faq.html" class="btn btn-faq-custom">View Full FAQ</a>
         </div>
     </section>
 
     <footer class="bg-dark text-white text-center py-5">
         <div class="container">
             <p class="mb-0">&copy; 2026 Shaline Shop. All Rights Reserved.</p>
-            <small class="text-muted">Stylish. Elegant. Affordable.</small>
+            <small class="text-muted">Multi-language support powered by Shaline Tech.</small>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en', 
+                includedLanguages: 'en,sw,fr,ar,zh-CN,es', // Added Swahili, French, Arabic, Chinese, Spanish
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
 </body>
 </html>
